@@ -10,7 +10,11 @@ ENTRY = (
 )
 
 
+MAX_CHARS = 199  # gate limit from RULES.txt
+
+
 def main() -> None:
+    assert len(ENTRY) <= MAX_CHARS, f"entry is {len(ENTRY)} chars, gate is {MAX_CHARS}"
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     try:
         out_dir.mkdir(parents=True, exist_ok=True)
